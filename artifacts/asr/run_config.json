@@ -1,0 +1,79 @@
+{
+  "backend": "tensorflow",
+  "data": {
+    "root": "data/librispeech",
+    "train_splits": [
+      "train-clean-100"
+    ],
+    "valid_splits": [
+      "dev-clean"
+    ],
+    "test_splits": [
+      "test-clean"
+    ],
+    "download": false
+  },
+  "frontend": {
+    "sample_rate": 16000,
+    "n_fft": 400,
+    "win_length": 400,
+    "hop_length": 160,
+    "n_mels": 80,
+    "f_min": 20.0,
+    "f_max": 7600.0,
+    "preemphasis": 0.97,
+    "log_floor": 1e-05,
+    "dither": 1e-05,
+    "normalize_waveform": true,
+    "cmvn": true
+  },
+  "specaugment": {
+    "time_masks": 2,
+    "time_mask_width": 25,
+    "freq_masks": 2,
+    "freq_mask_width": 12
+  },
+  "waveform_augment": {
+    "speed_perturb_factors": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "noise_prob": 0.25,
+    "min_snr_db": 10.0,
+    "max_snr_db": 30.0
+  },
+  "model": {
+    "input_dim": 80,
+    "encoder_dim": 144,
+    "num_layers": 8,
+    "num_heads": 4,
+    "ff_expansion": 4,
+    "conv_kernel_size": 31,
+    "dropout": 0.1,
+    "conv_subsampling_channels": 32
+  },
+  "training": {
+    "batch_size": 8,
+    "num_workers": 4,
+    "num_epochs": 20,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "warmup_steps": 2000,
+    "max_grad_norm": 5.0,
+    "seed": 7,
+    "device": "auto",
+    "save_dir": "artifacts/asr",
+    "resume_from": ""
+  },
+  "decoding": {
+    "strategy": "beam",
+    "beam_width": 8,
+    "token_prune": 32
+  },
+  "tokenizer": {
+    "type": "char",
+    "vocab_size": 29
+  },
+  "parameter_count": 3994365
+}
